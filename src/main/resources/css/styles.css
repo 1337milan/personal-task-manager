@@ -1,0 +1,77 @@
+.root {
+    -fx-font-family: "Segoe UI";
+}
+
+.auth-root {
+    -fx-background-color: linear-gradient(to bottom right, #f2efe7, #dfe7e6);
+}
+
+.dashboard-root {
+    -fx-background-color: #f5f3ef;
+}
+
+.top-panel {
+    -fx-background-color: linear-gradient(to right, #294d61, #6da5a8);
+}
+
+.screen-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #183b4e;
+}
+
+.screen-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #476d79;
+}
+
+.header-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #183b4e;
+}
+
+.message-label {
+    -fx-text-fill: #8a1538;
+}
+
+.admin-badge {
+    -fx-background-color: #f4a261;
+    -fx-text-fill: white;
+    -fx-padding: 6 10 6 10;
+    -fx-background-radius: 12;
+}
+
+.side-panel,
+.table-panel,
+.form-panel {
+    -fx-background-color: white;
+}
+
+.button {
+    -fx-background-color: #3c6e71;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.secondary-button {
+    -fx-background-color: #d9e4e4;
+    -fx-text-fill: #183b4e;
+}
+
+.danger-button {
+    -fx-background-color: #c44536;
+    -fx-text-fill: white;
+}
+
+.status-bar {
+    -fx-padding: 10 16 10 16;
+    -fx-background-color: #183b4e;
+    -fx-text-fill: white;
+}

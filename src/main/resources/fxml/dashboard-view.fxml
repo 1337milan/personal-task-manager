@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="800.0" prefWidth="1280.0" styleClass="dashboard-root"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ua.edu.praktika.taskmanager.ui.controller.DashboardController">
+    <top>
+        <VBox spacing="14.0" styleClass="top-panel">
+            <padding>
+                <Insets top="18.0" right="18.0" bottom="18.0" left="18.0"/>
+            </padding>
+
+            <HBox spacing="12.0" alignment="CENTER_LEFT">
+                <Label fx:id="currentUserLabel" styleClass="header-title"/>
+                <Label fx:id="adminModeLabel" text="Режим ADMIN" styleClass="admin-badge"/>
+                <Button text="Оновити" onAction="#handleReload" styleClass="secondary-button"/>
+                <Button text="Вийти" onAction="#handleLogout" styleClass="danger-button"/>
+            </HBox>
+
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Пошук за назвою або описом" HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="filterCategoryComboBox" promptText="Категорія"/>
+                <ComboBox fx:id="filterPriorityComboBox" promptText="Пріоритет"/>
+                <ComboBox fx:id="filterStatusComboBox" promptText="Статус"/>
+                <CheckBox fx:id="showAllTasksCheckBox" text="Показати всі завдання"/>
+                <Button text="Застосувати" onAction="#handleApplyFilters"/>
+                <Button text="Скинути" onAction="#handleClearFilters" styleClass="secondary-button"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.22,0.67">
+            <VBox spacing="12.0" styleClass="side-panel">
+                <padding>
+                    <Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/>
+                </padding>
+                <Label text="Категорії" styleClass="section-title"/>
+                <ListView fx:id="categoryListView" VBox.vgrow="ALWAYS"/>
+                <TextField fx:id="categoryNameField" promptText="Назва категорії"/>
+                <TextField fx:id="categoryColorField" promptText="Колір, наприклад #4F8A8B"/>
+                <HBox spacing="8.0">
+                    <Button text="Зберегти" onAction="#handleSaveCategory"/>
+                    <Button text="Очистити" onAction="#handleClearCategory" styleClass="secondary-button"/>
+                    <Button text="Видалити" onAction="#handleDeleteCategory" styleClass="danger-button"/>
+                </HBox>
+
+                <Label text="Мітки" styleClass="section-title"/>
+                <ListView fx:id="tagListView" VBox.vgrow="ALWAYS"/>
+                <TextField fx:id="tagNameField" promptText="Назва мітки"/>
+                <HBox spacing="8.0">
+                    <Button text="Зберегти" onAction="#handleSaveTag"/>
+                    <Button text="Очистити" onAction="#handleClearTag" styleClass="secondary-button"/>
+                    <Button text="Видалити" onAction="#handleDeleteTag" styleClass="danger-button"/>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="10.0" styleClass="table-panel">
+                <padding>
+                    <Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/>
+                </padding>
+                <Label text="Список завдань" styleClass="section-title"/>
+                <TableView fx:id="taskTableView" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="titleColumn" text="Назва" prefWidth="190.0"/>
+                        <TableColumn fx:id="categoryColumn" text="Категорія" prefWidth="110.0"/>
+                        <TableColumn fx:id="statusColumn" text="Статус" prefWidth="110.0"/>
+                        <TableColumn fx:id="priorityColumn" text="Пріоритет" prefWidth="110.0"/>
+                        <TableColumn fx:id="dueDateColumn" text="Дата" prefWidth="110.0"/>
+                        <TableColumn fx:id="tagsColumn" text="Мітки" prefWidth="180.0"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <VBox spacing="12.0" styleClass="form-panel">
+                <padding>
+                    <Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/>
+                </padding>
+                <Label text="Форма завдання" styleClass="section-title"/>
+                <TextField fx:id="taskTitleField" promptText="Назва завдання"/>
+                <TextArea fx:id="taskDescriptionArea" promptText="Опис" prefRowCount="5" wrapText="true"/>
+                <DatePicker fx:id="taskDueDatePicker"/>
+                <ComboBox fx:id="taskPriorityComboBox" promptText="Пріоритет"/>
+                <ComboBox fx:id="taskStatusComboBox" promptText="Статус"/>
+                <ComboBox fx:id="taskCategoryComboBox" promptText="Категорія"/>
+                <Label text="Мітки до завдання"/>
+                <ListView fx:id="taskTagsListView" prefHeight="180.0" VBox.vgrow="ALWAYS"/>
+                <HBox spacing="8.0">
+                    <Button text="Зберегти" onAction="#handleSaveTask"/>
+                    <Button text="Очистити" onAction="#handleClearTask" styleClass="secondary-button"/>
+                    <Button text="Видалити" onAction="#handleDeleteTask" styleClass="danger-button"/>
+                </HBox>
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <Label fx:id="statusLabel" styleClass="status-bar" text="Готово"/>
+    </bottom>
+</BorderPane>
